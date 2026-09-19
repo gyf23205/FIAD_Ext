@@ -13,8 +13,8 @@ results/**
 saved_model/**
 data/**
 !data/**/
-!data/**/*.npy
-!data/**/*.npz
+# !data/**/*.npy
+# !data/**/*.npz
 !data/.gitkeep
 **.pt
 **.csv
