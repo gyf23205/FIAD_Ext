@@ -9,9 +9,8 @@ Pass several metrics to stack them as rows: the figure has one row per metric
 and one column per dataset.
 
 Usage:
-    python src/visualization/plot_results_configs.py --metrics bin_f1
-    python src/visualization/plot_results_configs.py --metrics bin_f1 mh_recall test_auc
-    python src/visualization/plot_results_configs.py --metrics F_aff --methods PCAD RoSAS SimAD
+    python src/visualization/plot_results_configs.py --setting detection
+    python src/visualization/plot_results_configs.py --setting classification
 """
 import argparse
 import math
@@ -120,11 +119,11 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     if args.setting == "detection":
-        metrics = ["test_auc", "bin_f1", "bin_acc", "bin_recall", "mcc", "P_aff (UAff)"]
-        methods = ["PCAD_full", "PCAD_nngmix", "PCAD_partialSAD", "RoSAS", "SimAD", "CATS", "TimesNet"]
+        metrics = ["test_auc", "bin_F1", "bin_acc", "bin_recall", "MCC", "UAff"]
+        methods = ["PCAD-full", "PCAD-NNGMix", "PCAD-partial-SAD", "RoSAS", "SimAD", "CATS", "TimesNet"]
     elif args.setting == "classification":
-        metrics = ["f1_macro", "f1_weighted", "mh_acc", "mh_recall"]
-        methods = ["PCAD_full", "PCAD_nngmix", "PCAD_partialSAD", "DASO", "CCL", "SimPro", "CATS"]
+        metrics = ["F1_macro", "F1_weighted", "mh_acc", "mh_recall"]
+        methods = ["PCAD-full", "PCAD-NNGMix", "PCAD-partial-SAD", "DASO", "CCL", "SimPro", "CATS"]
     else:
         parser.error(f'Unknown metric(s) {args.metrics}. Valid metrics: detection, classification')
 

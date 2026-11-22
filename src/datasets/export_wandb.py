@@ -4,9 +4,9 @@ import wandb
 api = wandb.Api()
 
 # --- Configuration ---
-SWEEP_IDS = ["h4j52579", "patd1jcd", "f1wyhh95", "zr5irg5s", "19zk3az7", "l16s9h4x", "elq9bel8"]   # add your sweep IDs here
+SWEEP_IDS = ["h4lfhjdu"]   # add your sweep IDs here
 # SWEEP_IDS = ["grilepd2"]
-COLUMNS = ["dataset", "seed", "ratios", "bin_acc", "bin_f1", "bin_recall", "f1_macro", "f1_weighted", "test_auc", "mh_acc", "mh_recall", "f_aff", "p_aff", "r_aff", "mcc"]
+COLUMNS = ["dataset", "seed", "coeff", "ratios", "bin_acc", "bin_f1", "bin_recall", "f1_macro", "f1_weighted", "test_auc", "mh_acc", "mh_recall", "f_aff", "p_aff", "r_aff", "mcc"]
 # ---------------------
 
 rows = []

@@ -251,16 +251,16 @@ def plot_heatmap(rows, cent_labels, dataset, eval_rule, metric, thr, out_path):
         title = f'Fraction of samples assigned ({dataset}, euclidean + stored thresholds, {thr})'
         cbar_label = 'fraction of group samples (0-1)'
 
-    fig, ax = plt.subplots(figsize=(1.6 * n_cols + 4, 0.9 * n_rows + 2.5))
+    fig, ax = plt.subplots(figsize=(2.5 * 5 + 4, 1.0 * 8 + 2.5)) # 2.5 * 5 + 4, 0.9 * 8 + 2.5
     cmap = plt.cm.viridis.copy()     # higher value = brighter
     cmap.set_bad(color='lightgrey')  # NaN (no samples)
     im = ax.imshow(M, cmap=cmap, aspect='auto', vmin=0.0, vmax=1.0)
 
     ax.set_xticks(range(n_cols))
-    ax.set_xticklabels(cent_labels, rotation=30, ha='right', fontsize=20)
+    ax.set_xticklabels(cent_labels, rotation=30, ha='right', fontsize=28)
     ax.set_yticks(range(n_rows))
-    ax.set_yticklabels(row_labels, fontsize=20)
-    ax.set_xlabel('stored centroid', size=20)
+    ax.set_yticklabels(row_labels, fontsize=25)
+    ax.set_xlabel('stored centroid', size=28)
     # ax.set_ylabel('selected class group', size=20)
     # ax.set_title(title, size=20)
 
@@ -268,17 +268,17 @@ def plot_heatmap(rows, cent_labels, dataset, eval_rule, metric, thr, out_path):
     for i in range(n_rows):
         if np.all(np.isnan(M[i])):
             ax.text(n_cols / 2 - 0.5, i, 'no samples', ha='center', va='center',
-                    fontsize=20, color='dimgrey')
+                    fontsize=28, color='dimgrey')
             continue
         for j in range(n_cols):
             txt_col = 'white' if M[i, j] < 0.55 else 'black'
             ax.text(j, i, f'{M[i, j]:.2f}', ha='center', va='center',
-                    fontsize=20, color=txt_col)
+                    fontsize=28, color=txt_col)
 
     cbar = fig.colorbar(im, ax=ax, fraction=0.08, pad=0.04, aspect=12,
                         ticks=np.linspace(0.0, 1.0, 6))
-    cbar.set_label(cbar_label, size=20)
-    cbar.ax.tick_params(labelsize=18)
+    cbar.set_label(cbar_label, size=28)
+    cbar.ax.tick_params(labelsize=28)
     fig.tight_layout()
     fig.savefig(out_path, bbox_inches='tight')
     plt.close(fig)

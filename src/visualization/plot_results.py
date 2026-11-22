@@ -45,9 +45,9 @@ CONFIG_BLOCKS = {
 }
 
 METRICS = [
-    'test_auc', 'f1_macro', 'f1_weighted', 'mh_acc', 'mh_recall',
-    'bin_f1', 'bin_acc', 'bin_recall', 'mcc',
-    'P_aff (UAff)', 'R_aff (NAff)', 'F_aff',
+    'test_auc', 'F1_macro', 'F1_weighted', 'mh_acc', 'mh_recall',
+    'bin_F1', 'bin_acc', 'bin_recall', 'MCC',
+    'UAff', 'R_aff (NAff)', 'F_aff',
 ]
 
 # Okabe-Ito colorblind-safe palette (+ a distinct brown), cycled if there are
